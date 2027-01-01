@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.svg">
+<title>Qulaxy Workspace: work management you host yourself</title>
+<meta name="description" content="Tasks, docs, chat, planning and automation on your own server. $3 a month or $100 once through GitHub Sponsors.">
+<style>
+:root { color-scheme: light dark; --bg: #fbfbfd; --card: #fff; --ink: #16161d; --soft: #5b5b6b; --line: #e4e4ec; --accent: #5b47d6; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101014; --card: #18181f; --ink: #f0f0f5; --soft: #a4a4b4; --line: #2a2a35; --accent: #9a8bff; --on: #14121f; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; }
+header strong { font-size: 18px; }
+a { color: var(--accent); }
+header nav a { margin-left: 18px; text-decoration: none; }
+h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; margin: 56px 0 16px; letter-spacing: -0.02em; }
+h2 { margin: 72px 0 16px; font-size: 26px; }
+p.lead { font-size: 19px; color: var(--soft); max-width: 60ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p, .card ul { margin: 0; color: var(--soft); }
+.price { font-size: 40px; font-weight: 700; color: var(--ink) !important; }
+.price small { font-size: 16px; font-weight: 400; color: var(--soft); }
+.button { display: inline-block; background: var(--accent); color: var(--on); padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 16px; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 14px; }
+footer { color: var(--soft); padding-block: 48px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header><strong>Qulaxy</strong><nav><a href="#pricing">Pricing</a><a href="#install">Install</a></nav></header>
+<main>
+  <h1>Your team's work, on your own server.</h1>
+  <p class="lead">Qulaxy Workspace is a web app for tasks, docs, chat and planning. You run it, and your data stays with you.</p>
+  <a class="button" href="#pricing">Get a licence</a>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card"><h3>Tasks and views</h3><p>Spaces, folders, lists and subtasks, shown as list, board, table, calendar, Gantt, timeline, workload and more.</p></div>
+    <div class="card"><h3>Working together</h3><p>Docs, whiteboards, sheets, chat, calls, clips, comments and an inbox.</p></div>
+    <div class="card"><h3>Planning</h3><p>Sprints, goals, portfolios, time tracking, dashboards, reports and forms.</p></div>
+    <div class="card"><h3>Automation</h3><p>Rules with approvals, webhooks, API tokens, GitHub, GitLab and Jenkins, and import from CSV.</p></div>
+    <div class="card"><h3>Your own AI key</h3><p>Answers with sources, writing help and agents, using your Claude, OpenAI-style or local model.</p></div>
+    <div class="card"><h3>Control</h3><p>Roles, single sign-on, SCIM, two-step sign-in, audit log and export.</p></div>
+  </div>
+
+  <h2 id="pricing">Pricing</h2>
+  <div class="grid">
+    <div class="card"><h3>Monthly</h3><p class="price">$3 <small>a month</small></p><p>A key for one server, renewed each month while you sponsor.</p><a class="button" href="https://github.com/sponsors/KasunRocz-Softwares">Sponsor monthly</a></div>
+    <div class="card"><h3>One time</h3><p class="price">$100 <small>once</small></p><p>A key for one server that does not expire.</p><a class="button" href="https://github.com/sponsors/KasunRocz-Softwares">Pay once</a></div>
+  </div>
+  <p>You pay through GitHub Sponsors, and your sponsor welcome message says how to get your key. Without a valid key a server is read-only: you can still sign in, read and export your data.</p>
+
+  <h2 id="install">Install</h2>
+  <p>You need Docker with Compose. Download <a href="docker-compose.yml" download>docker-compose.yml</a>, then create a file named <code>.env</code> beside it:</p>
+<pre>DB_ADMIN_PASSWORD=long-random-letters-and-numbers
+DB_APP_PASSWORD=another-long-random-one
+WEB_ORIGIN=http://localhost:3100
+LICENCE_KEY=your-key</pre>
+  <p>Start it, open <code>http://localhost:3100</code> and create your workspace:</p>
+<pre>docker compose up -d</pre>
+  <p>For other people to reach it, put it behind a web server with HTTPS and set <code>WEB_ORIGIN</code> to that address. After changing the key, run <code>docker compose up -d</code> again. To update, run <code>docker compose pull</code> first.</p>
+</main>
+<footer>Qulaxy Workspace, by <a href="https://qulaxy.com/">KasunRocz Softwares</a>.</footer>
+</body>
+</html>
