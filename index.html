@@ -55,14 +55,18 @@ footer { color: var(--soft); padding-block: 48px; font-size: 14px; }
   <p>You pay through GitHub Sponsors, and your sponsor welcome message says how to get your key. Without a valid key a server is read-only: you can still sign in, read and export your data.</p>
 
   <h2 id="install">Install</h2>
-  <p>You need Docker with Compose. Download <a href="docker-compose.yml" download>docker-compose.yml</a>, then create a file named <code>.env</code> beside it:</p>
+  <p>You need Docker with Compose. <a href="qulaxy.tar.gz" download>Download qulaxy.tar.gz</a> and unpack it:</p>
+<pre>tar -xzf qulaxy.tar.gz
+cd qulaxy</pre>
+  <p>In that folder, create a file named <code>.env</code>:</p>
 <pre>DB_ADMIN_PASSWORD=long-random-letters-and-numbers
 DB_APP_PASSWORD=another-long-random-one
 WEB_ORIGIN=http://localhost:3100
 LICENCE_KEY=your-key</pre>
   <p>Start it, open <code>http://localhost:3100</code> and create your workspace:</p>
-<pre>docker compose up -d</pre>
-  <p>For other people to reach it, put it behind a web server with HTTPS and set <code>WEB_ORIGIN</code> to that address. After changing the key, run <code>docker compose up -d</code> again. To update, run <code>docker compose pull</code> first.</p>
+<pre>docker compose build
+docker compose up -d</pre>
+  <p>For other people to reach it, put it behind a web server with HTTPS and set <code>WEB_ORIGIN</code> to that address. After changing the key, run <code>docker compose up -d</code> again. To update, unpack the new download over the old folder, then run both commands again.</p>
 </main>
 <footer>Qulaxy Workspace, by <a href="https://qulaxy.com/">KasunRocz Softwares</a>.</footer>
 </body>
